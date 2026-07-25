@@ -42,8 +42,8 @@ See my examples of opnsense and synology certificate resources for generating le
 
 Example of exporting a cert from k8s so it can be used. in opnsense for this example
 ```
-k get secret -n istio-ingress opnsense-cert-request -o jsonpath='{.data.tls\.crt}' | base64 --decode > server.crt
-k get secret -n istio-ingress opnsense-cert-request -o jsonpath='{.data.tls\.key}' | base64 --decode > server.key
+k get secret -n external-certs opnsense-cert-request -o jsonpath='{.data.tls\.crt}' | base64 --decode > server.crt
+k get secret -n external-certs opnsense-cert-request -o jsonpath='{.data.tls\.key}' | base64 --decode > server.key
 
 # Then import into opnsense via its gui or api
 ```
